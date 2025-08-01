@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Online Education Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>EduLearn</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn login-btn">Login</button>
+                <button class="btn signup-btn">Sign Up</button>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Expand Your Knowledge with Online Courses</h1>
+                <p>Access quality education from anywhere in the world. Learn at your own pace with our comprehensive courses.</p>
+                <div class="hero-buttons">
+                    <button class="btn primary-btn">Explore Courses</button>
+                    <button class="btn secondary-btn">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="1739539977985.png" alt="Online Learning">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose EduLearn?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Learn Anywhere</h3>
+                    <p>Access our courses from any device, anytime, anywhere.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certified Courses</h3>
+                    <p>Earn certificates upon completion of our courses.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Expert Instructors</h3>
+                    <p>Learn from industry professionals and experts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Self-Paced Learning</h3>
+                    <p>Study at your own pace with lifetime access to courses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Courses Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2 class="section-title">Popular Courses</h2>
+            <div class="course-filters">
+                <button class="filter-btn active" data-filter="all">All Categories</button>
+                <button class="filter-btn" data-filter="development">Development</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="marketing">Marketing</button>
+            </div>
+            <div class="courses-grid">
+                <!-- Course Card 1 -->
+                <div class="course-card" data-category="development">
+                    <div class="course-image">
+                    <img src="R.jpg" alt="Web Development Course">
+                    <div class="course-tag">Bestseller</div>
+                </div>
+                    <div class="course-content">
+                        <div class="course-info">
+                            <span class="course-category">Development</span>
+                            <div class="course-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8 (240)</span>
+                            </div>
+                        </div>
+                        <h3 class="course-title">Complete Web Development Bootcamp</h3>
+                        <p class="course-description">Learn HTML, CSS, JavaScript, React, Node.js and more to become a full-stack web developer.</p>
+                        <div class="course-details">
+                            <div class="course-detail">
+                                <i class="fas fa-video"></i>
+                                <span>42 Lessons</span>
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>18 Hours</span>
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-signal"></i>
+                                <span>All Levels</span>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="original-price">Rs 10000</span>
+                                <span class="discounted-price">Rs 8000</span>
+                            </div>
+                            <button class="btn enroll-btn">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-card" data-category="business">
+                    <div class="course-image">
+                    <img src="business-analytics-concept-on-double-exposure-background-RGM4TX.jpg" alt="Business Analytics Course">
+                </div>
+                    <div class="course-content">
+                        <div class="course-info">
+                            <span class="course-category">Business</span>
+                            <div class="course-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7 (180)</span>
+                            </div>
+                        </div>
+                        <h3 class="course-title">Business Analytics & Intelligence</h3>
+                        <p class="course-description">Master data analysis techniques and tools to make data-driven business decisions.</p>
+                        <div class="course-details">
+                            <div class="course-detail">
+                                <i class="fas fa-video"></i>
+                                <span>38 Lessons</span>
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>15 Hours</span>
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-signal"></i>
+                                <span>Intermediate</span>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="discounted-price">Rs 5000</span>
+                            </div>
+                            <button class="btn enroll-btn">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-card" data-category="design">
+                    <div class="course-image">
+                        <img src="ui-ux-design.png" alt="UI/UX Design Course">
+                        <div class="course-tag">New</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-info">
+                            <span class="course-category">Design</span>
+                            <div class="course-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9 (120)</span>
+                            </div>
+                        </div>
+                        <h3 class="course-title">UI/UX Design Masterclass</h3>
+                        <p class="course-description">Learn to create beautiful and functional user interfaces with modern design principles.</p>
+                        <div class="course-details">
+                            <div class="course-detail">
+                                <i class="fas fa-video"></i>
+                                <span>45 Lessons</span>
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>20 Hours</span>
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-signal"></i>
+                                <span>All Levels</span>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="original-price">Rs 8000</span>
+                                <span class="discounted-price">Rs 6000</span>
+                            </div>
+                            <button class="btn enroll-btn">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="course-card" data-category="marketing">
+                    <div class="course-image">
+                    <img src="R (1).jpg" alt="Digital Marketing Course">
+                </div>
+                    <div class="course-content">
+                        <div class="course-info">
+                            <span class="course-category">Marketing</span>
+                            <div class="course-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.6 (210)</span>
+                            </div>
+                        </div>
+                        <h3 class="course-title">Digital Marketing Strategy</h3>
+                        <p class="course-description">Learn SEO, social media marketing, email campaigns, and more to grow your business online.</p>
+                        <div class="course-details">
+                            <div class="course-detail">
+                                <i class="fas fa-video"></i>
+                                <span>36 Lessons</span>
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>16 Hours</span>
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-signal"></i>
+                                <span>Beginner</span>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="discounted-price">Rs 4000</span>
+                            </div>
+                            <button class="btn enroll-btn">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all-container">
+                <button class="btn view-all-btn">View All Courses</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Students Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"EduLearn has completely transformed my career. The web development course was comprehensive and practical. I landed a job as a front-end developer within a month of completing the course!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="1739539977985.png" alt="Student 1">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Web Developer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"The business analytics course exceeded my expectations. The instructor was knowledgeable and the course materials were up-to-date with industry standards. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="C:\Users\Ajit Sah\Desktop\adobe\assets\images\student.svg" alt="Student 2">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Data Analyst</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"As a busy professional, the flexibility of EduLearn's courses was perfect for me. I could learn at my own pace and the mobile app made it easy to study on the go. The UI/UX design course was excellent!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="C:\Users\Ajit Sah\Desktop\adobe\assets\images\student.svg" alt="Student 3">
+                        </div>
+                        <div class="author-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>UI/UX Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button class="testimonial-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                <div class="testimonial-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <button class="testimonial-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get the latest updates on new courses, promotions, and educational resources.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn primary-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h2>EduLearn</h2>
+                    </div>
+                    <p>Empowering individuals through quality online education and lifelong learning opportunities.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Development</a></li>
+                        <li><a href="#">Business</a></li>
+                        <li><a href="#">Design</a></li>
+                        <li><a href="#">Marketing</a></li>
+                        <li><a href="#">Photography</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education St, Learning City</li>
+                        <li><i class="fas fa-phone"></i> +91 8168461744</li>
+                        <li><i class="fas fa-envelope"></i> sahajit540@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 EduLearn. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="form-group remember-forgot">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn primary-btn full-width">Login</button>
+            </form>
+            <div class="auth-separator">
+                <span>OR</span>
+            </div>
+            <div class="social-auth">
+                <button class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <button class="social-btn facebook-btn">
+                    <i class="fab fa-facebook-f"></i> Continue with Facebook
+                </button>
+            </div>
+            <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create an Account</h2>
+            <form class="auth-form" id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" required>
+                </div>
+                <div class="form-group terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                <button type="submit" class="btn primary-btn full-width">Sign Up</button>
+            </form>
+            <div class="auth-separator">
+                <span>OR</span>
+            </div>
+            <div class="social-auth">
+                <button class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <button class="social-btn facebook-btn">
+                    <i class="fab fa-facebook-f"></i> Continue with Facebook
+                </button>
+            </div>
+            <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Course Preview Modal -->
+    <div class="modal" id="course-preview-modal">
+        <div class="modal-content course-preview-content">
+            <span class="close-modal">&times;</span>
+            <div class="course-preview-header">
+                <h2>Course Preview</h2>
+                <div class="course-preview-meta">
+                    <span class="course-category">Development</span>
+                    <div class="course-rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.8 (240 reviews)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-preview-video">
+                <img src="assets/images/course-preview.svg" alt="Course Preview">
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            <div class="course-preview-details">
+                <h3>Complete Web Development Bootcamp</h3>
+                <p>Learn HTML, CSS, JavaScript, React, Node.js and more to become a full-stack web developer. This comprehensive course covers everything you need to know to build modern, responsive websites and web applications.</p>
+                <div class="course-highlights">
+                    <div class="highlight">
+                        <i class="fas fa-video"></i>
+                        <span>42 Lessons</span>
+                    </div>
+                    <div class="highlight">
+                        <i class="fas fa-clock"></i>
+                        <span>18 Hours</span>
+                    </div>
+                    <div class="highlight">
+                        <i class="fas fa-signal"></i>
+                        <span>All Levels</span>
+                    </div>
+                    <div class="highlight">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Lifetime Access</span>
+                    </div>
+                </div>
+                <div class="course-instructor">
+                    <img src="assets/images/instructor.svg" alt="Instructor">
+                    <div class="instructor-info">
+                        <h4>John Smith</h4>
+                        <p>Senior Web Developer & Instructor</p>
+                    </div>
+                </div>
+                <div class="course-price-container">
+                    <div class="course-price">
+                        <span class="original-price">Rs 5000</span>
+                        <span class="discounted-price">Rs 3000</span>
+                        <span class="discount-percentage">50% off</span>
+                    </div>
+                    <button class="btn primary-btn">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/courses.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/test.js"></script>
+</body>
+</html>
