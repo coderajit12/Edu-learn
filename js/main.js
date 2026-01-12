@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initModals();
     initEnrollButtons();
     initNewsletterForm();
+    initAuthForms();
+    checkLoginStatus();
 });
 
 // Navigation functionality
@@ -247,19 +249,194 @@ function initNewsletterForm() {
     const newsletterForm = document.querySelector('.newsletter-form');
     
     if (newsletterForm) {
-        newsletterForm.addEventListener('submit', function(e) {
+        newsletterForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             const emailInput = this.querySelector('input[type="email"]');
             
             if (emailInput && emailInput.value) {
-                // This would typically send the email to your server
-                // For now, we'll just show a success message
-                alert(`Thank you for subscribing with ${emailInput.value}!`);
-                emailInput.value = '';
+                try {
+                    const response = await fetch('/api/newsletter', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email: emailInput.value })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        alert(data.message);
+                        emailInput.value = '';
+                    } else {
+                        alert(data.message || 'Something went wrong');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Failed to subscribe. Please try again later.');
+                }
             }
         });
     }
 }
+
+// Authentication forms functionality
+function initAuthForms() {
+    // Login Form
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Login successful! Welcome back, ' + data.user.name);
+                    
+                    // Store user in localStorage
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Update UI
+                    updateAuthUI(data.user);
+                    
+                    // Close modal
+                    const loginModal = document.getElementById('login-modal');
+                    if (loginModal) {
+                        loginModal.classList.remove('active');
+                        document.body.classList.remove('modal-open');
+                    }
+                } else {
+                    alert(data.message || 'Login failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Login failed. Please try again later.');
+            }
+        });
+    }
+
+    // Signup Form
+    const signupForm = document.getElementById('signup-form');
+    if (signupForm) {
+        signupForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const fullname = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ fullname, email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Account created successfully! Welcome, ' + data.user.name);
+                    
+                    // Store user in localStorage
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Update UI
+                    updateAuthUI(data.user);
+                    
+                    // Close modal
+                    const signupModal = document.getElementById('signup-modal');
+                    if (signupModal) {
+                        signupModal.classList.remove('active');
+                        document.body.classList.remove('modal-open');
+                    }
+                } else {
+                    alert(data.message || 'Signup failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Signup failed. Please try again later.');
+            }
+        });
+    }
+    
+    // Switch between login and signup
+    const showSignupLink = document.getElementById('show-signup');
+    if (showSignupLink) {
+        showSignupLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            const loginModal = document.getElementById('login-modal');
+            const signupModal = document.getElementById('signup-modal');
+            
+            if (loginModal && signupModal) {
+                loginModal.classList.remove('active');
+                signupModal.classList.add('active');
+            }
+        });
+    }
+}
+
+// Check if user is logged in
+function checkLoginStatus() {
+    const userJson = localStorage.getItem('user');
+    if (userJson) {
+        try {
+            const user = JSON.parse(userJson);
+            updateAuthUI(user);
+        } catch (e) {
+            console.error('Error parsing user data:', e);
+            localStorage.removeItem('user');
+        }
+    }
+}
+
+// Update UI based on auth state
+function updateAuthUI(user) {
+    const authButtons = document.querySelector('.auth-buttons');
+    if (!authButtons) return;
+    
+    if (user) {
+        // User is logged in
+        authButtons.innerHTML = `
+            <span class="user-greeting">Welcome, ${user.name}</span>
+            <button class="btn logout-btn" onclick="handleLogout()">Logout</button>
+        `;
+    } else {
+        // User is logged out
+        authButtons.innerHTML = `
+            <button class="btn login-btn" data-modal="login-modal">Login</button>
+            <button class="btn signup-btn" data-modal="signup-modal">Sign Up</button>
+        `;
+        
+        // Re-attach event listeners for modals
+        initModals();
+    }
+}
+
+// Handle logout
+window.handleLogout = function() {
+    localStorage.removeItem('user');
+    updateAuthUI(null);
+    alert('You have been logged out.');
+};
+
 
 // Add scroll animation for elements
 document.addEventListener('scroll', function() {

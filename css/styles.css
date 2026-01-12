@@ -137,6 +137,23 @@ img {
     background-color: var(--primary-dark);
 }
 
+.user-greeting {
+    margin-right: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.logout-btn {
+    background-color: transparent;
+    color: var(--danger-color, #dc3545);
+    border: 1px solid var(--danger-color, #dc3545);
+}
+
+.logout-btn:hover {
+    background-color: var(--danger-color, #dc3545);
+    color: white;
+}
+
 .enroll-btn {
     background-color: var(--primary-color);
     color: white;
